@@ -82,7 +82,21 @@ def test_live_stub_success_and_request_shape(settings, monkeypatch):
     assert seen["timeout"] == 2.0
 
 
-def test_live_stub_broker_error(settings):
+def test_send_live_refuses_when_flag_off(settings):
+    def opener(req, timeout):
+        raise AssertionError("opener called with LIVE_ENABLED False")
+
+    a = Alert("ACC", "NSE", "buy", 1)
+    a.key = "abcd1234"
+    s = live(settings)
+    with pytest.raises(RuntimeError, match="LIVE_ENABLED is False"):
+        broker.send(build_kite_order(a, s), s)
+    with pytest.raises(RuntimeError, match="LIVE_ENABLED is False"):
+        broker.send_live(build_kite_order(a, s), s, opener=opener)
+
+
+def test_live_stub_broker_error(settings, monkeypatch):
+    monkeypatch.setattr(broker, "LIVE_ENABLED", True)
     body = json.dumps({"status": "error", "message": "Insufficient",
                        "error_type": "InputException"}).encode()
 

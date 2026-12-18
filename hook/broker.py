@@ -52,6 +52,8 @@ def check_live_allowed(s) -> None:
 # REGISTERED WITH ZERODHA, AND LIVE_ENABLED = True. YOU ARE
 # RESPONSIBLE FOR ORDERS IT SENDS.
 def send_live(req, s, opener=urllib.request.urlopen) -> dict:
+    if not LIVE_ENABLED:  # second lock, also if create_app runs elsewhere
+        raise RuntimeError("live is off: LIVE_ENABLED is False")
     http = urllib.request.Request(
         KITE_URL, data=to_form_body(req.form).encode(),
         headers={**req.headers,
