@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import textwrap
 import time
@@ -93,7 +94,9 @@ def main() -> int:
                 status, text = r.status, r.read()
         except urllib.error.HTTPError as e:
             status, text = e.code, e.read()
-        except urllib.error.URLError:
+        except urllib.error.URLError as e:
+            if os.environ.get("REPLAY_DEBUG"):
+                print(repr(e))
             base = url.split("/webhook")[0]
             print(f'cannot reach {base}: is "python app.py" running?')
             return 2
