@@ -1,0 +1,10 @@
+{
+  "secret": "dummy-secret-for-this-demo-only",
+  "symbol": "ACC",
+  "exchange": "NSE",
+  "side": "buy",
+  "qty": 1,
+  "price": 1234.5,
+  "id": "curl-demo-1",
+  "time": "2026-12-18T04:00:01Z"
+}

@@ -1,0 +1,13 @@
+POST /webhook
+Content-Type: application/json
+
+{
+  "secret": "dummy-secret-for-this-demo-only",
+  "symbol": "ACC",
+  "exchange": "NSE",
+  "side": "long",
+  "qty": 0,
+  "price": "abc",
+  "id": "demo-order-1",
+  "time": "2026-12-18T04:00:01Z"
+}

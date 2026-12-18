@@ -1,0 +1,7 @@
+[tool.ruff]
+line-length = 79
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["real_urlopen: do not block urllib (local server tests)"]

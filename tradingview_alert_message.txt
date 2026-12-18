@@ -1,0 +1,10 @@
+{
+  "secret": "paste-your-WEBHOOK_SECRET-here",
+  "symbol": "{{ticker}}",
+  "exchange": "{{exchange}}",
+  "side": "{{strategy.order.action}}",
+  "qty": {{strategy.order.contracts}},
+  "price": {{close}},
+  "id": "{{strategy.order.id}}",
+  "time": "{{timenow}}"
+}
