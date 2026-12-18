@@ -63,7 +63,7 @@ def read_json(raw: bytes, content_type: str) -> dict:
 
 def _num(v):
     ok = isinstance(v, (int, float)) and not isinstance(v, bool)
-    return v if ok else None
+    return v if ok and v == v and abs(v) != float("inf") else None
 
 
 def validate(data: dict, s: Settings) -> Alert:

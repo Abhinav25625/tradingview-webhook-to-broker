@@ -47,6 +47,12 @@ def test_bad_price(client, good, price):
     assert any("price" in e for e in errors(client, good))
 
 
+@pytest.mark.parametrize("price", [float("inf"), float("nan")])
+def test_non_finite_price_rejected(client, good, price):
+    good["price"] = price  # json.loads accepts Infinity / NaN
+    assert any("price" in e for e in errors(client, good))
+
+
 def test_limit_needs_price(make_client, good):
     del good["price"]
     c = make_client(order_type="LIMIT")
